@@ -1,0 +1,7 @@
+digraph G { graph [pad=.16,bgcolor="white",fontname="DejaVu Sans",fontsize=13,dpi=180]; node [fontname="DejaVu Sans",fontsize=11,color="#34495e",margin=".13,.07"]; edge [fontname="DejaVu Sans",fontsize=9,color="#34495e",arrowsize=.72];
+
+rankdir=TB; node [shape=record];
+cli [label="{Park|main()}"]; svc [label="{ParkService|admit(), status(), summary()}"]; st [label="{«interface» Store|write(), summary()}"]; repo [label="{«interface» Repository|saved(), ride(), ticket(), save()…}"]; policy [label="{«interface» AdmissionPolicy|evaluate()}"]; sqlite [label="{SqliteStore|open(), write(), summary()}"]; sr [label="{SqliteRepository|подготовленные SQL-запросы}"]; base [label="{CheckedRidePolicy (abstract)|evaluate(), physicalCheck()}"]; derived [label="{MinimumHeightPolicy|physicalCheck()}"]; request [label="{Request, Summary, Result|значения и результаты}"];
+cli -> svc [style=dashed]; svc -> st; svc -> policy; svc -> request [style=dashed]; sqlite -> st [style=dashed,arrowhead=empty]; sr -> repo [style=dashed,arrowhead=empty]; sqlite -> sr [style=dashed]; base -> policy [style=dashed,arrowhead=empty]; derived -> base [arrowhead=empty]; base -> repo [style=dashed];
+
+}

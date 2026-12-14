@@ -1,0 +1,7 @@
+digraph G { graph [pad=.16,bgcolor="white",fontname="DejaVu Sans",fontsize=13,dpi=180]; node [fontname="DejaVu Sans",fontsize=11,color="#34495e",margin=".13,.07"]; edge [fontname="DejaVu Sans",fontsize=9,color="#34495e",arrowsize=.72];
+
+rankdir=TB;
+node [shape=box]; a [shape=oval,label="Обращение"]; b [label="Валидация, начало транзакции"]; c [shape=diamond,label="ИД есть?"]; d [label="Сверить поля и вернуть\nрешение либо конфликт"]; e [label="Читать аттракцион и оператора"]; f [shape=diamond,label="Правила\nвыполнены?"]; g [label="Пометить билет USED"]; h [label="Выбрать причину отказа"]; i [label="Записать решение, COMMIT"]; j [shape=oval,label="Результат"]; k [shape=oval,label="Ошибка; запись отсутствует"]; 
+a -> b -> c; b -> k [label="невалидно"]; c -> d [label="да"]; c -> e [label="нет"]; e -> k [label="нет объекта"]; e -> f; f -> g [label="да"]; f -> h [label="нет"]; g -> i; h -> i; i -> j; d -> j;
+
+}

@@ -1,0 +1,16 @@
+digraph G { graph [pad=.16,bgcolor="white",fontname="DejaVu Sans",fontsize=13,dpi=180]; node [fontname="DejaVu Sans",fontsize=11,color="#34495e",margin=".13,.07"]; edge [fontname="DejaVu Sans",fontsize=9,color="#34495e",arrowsize=.72];
+
+rankdir=TB; node [shape=record];
+r [label="{Аттракцион|ИД, название, мин. рост, статус}"];
+o [label="{Оператор|ИД, имя}"];
+q [label="{Квалификация|ИД оператора, ИД аттракциона, срок}"];
+t [label="{Билет|код, ИД аттракциона, срок, статус}"];
+a [label="{Журнал допуска|ИД запроса, ИД аттракциона, ИД оператора,\lпредъявленный код, принятый билет,\lрост, время, результат\l}"];
+s [label="{Смена статуса|ИД, ИД аттракциона, время, старый и новый статусы}"];
+{rank=same; o;r}
+o -> q [label=" 1 : 0..*"]; r -> q [label=" 1 : 0..*"];
+r -> t [label=" 1 : 0..*"]; r -> a [label=" 1 : 0..*"];
+o -> a [label=" 1 : 0..*"]; r -> s [label=" 1 : 0..*"];
+t -> a [label=" 0..1 : 0..1"];
+
+}

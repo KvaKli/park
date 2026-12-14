@@ -1,0 +1,4 @@
+SQLite 3.53.1
+EXPLAIN QUERY PLAN SELECT result,count(*) FROM admission_log WHERE attraction_id=? AND requested_at>=? AND requested_at<? GROUP BY result
+SEARCH admission_log USING INDEX admission_by_ride_time (attraction_id=? AND requested_at>? AND requested_at<?)
+USE TEMP B-TREE FOR GROUP BY

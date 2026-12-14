@@ -1,0 +1,10 @@
+digraph G { graph [pad=.16,bgcolor="white",fontname="DejaVu Sans",fontsize=13,dpi=180]; node [fontname="DejaVu Sans",fontsize=11,color="#34495e",margin=".13,.07"]; edge [fontname="DejaVu Sans",fontsize=9,color="#34495e",arrowsize=.72];
+
+rankdir=TB;
+node [shape=box];
+subgraph cluster_status { label="А. Изменение статуса";
+a [shape=oval,label="Команда"]; b [label="Валидация; BEGIN IMMEDIATE;\nчтение текущего статуса"]; c [shape=diamond,label="Статус изменился?"]; d [label="Обновить статус и создать событие"]; e [shape=oval,label="COMMIT, результат"]; f [shape=oval,label="Ошибка"]; a -> b -> c; b -> f [label="невалидно / нет объекта"]; c -> d [label="да"]; c -> e [label="нет"]; d -> e;}
+subgraph cluster_summary { label="Б. Сводка посещений";
+a1 [shape=oval,label="Запрос за интервал"]; b1 [shape=diamond,label="0 < начало < конец?"]; c1 [label="Выбрать записи по индексу"]; d1 [label="Подсчитать допуски и отказы"]; e1 [shape=oval,label="Две суммы"]; f1 [shape=oval,label="Ошибка"]; a1 -> b1; b1 -> c1 [label="да"]; b1 -> f1 [label="нет"]; c1 -> d1 -> e1;}
+
+}

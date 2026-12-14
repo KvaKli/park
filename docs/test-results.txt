@@ -1,0 +1,17 @@
+test_exact_height_and_consumption (test_park.ParkTest.test_exact_height_and_consumption) ... ok
+test_expired_qualification (test_park.ParkTest.test_expired_qualification) ... ok
+test_height_below_limit (test_park.ParkTest.test_height_below_limit) ... ok
+test_integrity_and_invalid_input (test_park.ParkTest.test_integrity_and_invalid_input) ... ok
+test_java_sqlite_interoperability (test_park.ParkTest.test_java_sqlite_interoperability) ... ok
+test_parallel_admission_of_one_ticket (test_park.ParkTest.test_parallel_admission_of_one_ticket) ... ok
+test_replay_and_conflicting_replay (test_park.ParkTest.test_replay_and_conflicting_replay) ... ok
+test_rollback_on_failed_journal_write (test_park.ParkTest.test_rollback_on_failed_journal_write) ... ok
+test_status_event_and_noop (test_park.ParkTest.test_status_event_and_noop) ... ok
+test_summary_excludes_end (test_park.ParkTest.test_summary_excludes_end) ... ok
+test_unavailable_attraction (test_park.ParkTest.test_unavailable_attraction) ... ok
+test_wrong_missing_refunded_and_expired_ticket (test_park.ParkTest.test_wrong_missing_refunded_and_expired_ticket) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 2.824s
+
+OK

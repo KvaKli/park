@@ -1,0 +1,232 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_Park" targetNamespace="https://example.invalid/park-practice">
+  <bpmn:collaboration id="Collaboration">
+    <bpmn:participant id="ParkPool" name="Парк развлечений" processRef="ParkProcess" />
+    <bpmn:participant id="Guest" name="Посетитель" />
+    <bpmn:messageFlow id="M1" name="Заказ" sourceRef="Guest" targetRef="Sell" />
+    <bpmn:messageFlow id="M2" name="Билет" sourceRef="Sell" targetRef="Guest" />
+    <bpmn:messageFlow id="M3" name="Обращение" sourceRef="Guest" targetRef="Check" />
+  </bpmn:collaboration>
+  <bpmn:process id="ParkProcess" isExecutable="false">
+    <bpmn:laneSet id="LaneSet">
+      <bpmn:lane id="Tech" name="Техническая служба">
+        <bpmn:flowNodeRef>Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Inspect</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Admin" name="Администратор">
+        <bpmn:flowNodeRef>Ready</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Hold</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Open</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndClosed</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Sale" name="Касса / онлайн-канал">
+        <bpmn:flowNodeRef>Sell</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Operation" name="Оператор">
+        <bpmn:flowNodeRef>Check</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gate</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Refuse</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Run</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Log</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndRefused</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndAdmitted</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start">
+      <bpmn:outgoing>F1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="Inspect" name="Проверить аттракцион">
+      <bpmn:incoming>F1</bpmn:incoming>
+      <bpmn:outgoing>F2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Ready" name="Готов?">
+      <bpmn:incoming>F2</bpmn:incoming>
+      <bpmn:outgoing>F3</bpmn:outgoing>
+      <bpmn:outgoing>F4</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Hold" name="Оставить закрытым">
+      <bpmn:incoming>F3</bpmn:incoming>
+      <bpmn:outgoing>F5</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Open" name="Открыть">
+      <bpmn:incoming>F4</bpmn:incoming>
+      <bpmn:outgoing>F6</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="EndClosed">
+      <bpmn:incoming>F5</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="Sell" name="Оформить и выдать билет">
+      <bpmn:incoming>F6</bpmn:incoming>
+      <bpmn:outgoing>F7</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Check" name="Проверить статус, билет, квалификацию и рост">
+      <bpmn:incoming>F7</bpmn:incoming>
+      <bpmn:outgoing>F8</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Gate" name="Допуск?">
+      <bpmn:incoming>F8</bpmn:incoming>
+      <bpmn:outgoing>F9</bpmn:outgoing>
+      <bpmn:outgoing>F10</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Refuse" name="Зафиксировать отказ">
+      <bpmn:incoming>F9</bpmn:incoming>
+      <bpmn:outgoing>F11</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Run" name="Посадка, сеанс, высадка">
+      <bpmn:incoming>F10</bpmn:incoming>
+      <bpmn:outgoing>F12</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Log" name="Зафиксировать посещение">
+      <bpmn:incoming>F12</bpmn:incoming>
+      <bpmn:outgoing>F13</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="EndRefused">
+      <bpmn:incoming>F11</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="EndAdmitted">
+      <bpmn:incoming>F13</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="F1" sourceRef="Start" targetRef="Inspect" />
+    <bpmn:sequenceFlow id="F2" sourceRef="Inspect" targetRef="Ready" />
+    <bpmn:sequenceFlow id="F3" sourceRef="Ready" targetRef="Hold" name="нет" />
+    <bpmn:sequenceFlow id="F4" sourceRef="Ready" targetRef="Open" name="да" />
+    <bpmn:sequenceFlow id="F5" sourceRef="Hold" targetRef="EndClosed" />
+    <bpmn:sequenceFlow id="F6" sourceRef="Open" targetRef="Sell" />
+    <bpmn:sequenceFlow id="F7" sourceRef="Sell" targetRef="Check" />
+    <bpmn:sequenceFlow id="F8" sourceRef="Check" targetRef="Gate" />
+    <bpmn:sequenceFlow id="F9" sourceRef="Gate" targetRef="Refuse" name="нет" />
+    <bpmn:sequenceFlow id="F10" sourceRef="Gate" targetRef="Run" name="да" />
+    <bpmn:sequenceFlow id="F11" sourceRef="Refuse" targetRef="EndRefused" />
+    <bpmn:sequenceFlow id="F12" sourceRef="Run" targetRef="Log" />
+    <bpmn:sequenceFlow id="F13" sourceRef="Log" targetRef="EndAdmitted" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram">
+    <bpmndi:BPMNPlane id="Plane" bpmnElement="Collaboration">
+      <bpmndi:BPMNShape id="Shape_ParkPool" bpmnElement="ParkPool" isHorizontal="true">
+        <dc:Bounds x="14" y="49" width="755" height="1012" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Tech" bpmnElement="Tech" isHorizontal="true">
+        <dc:Bounds x="44" y="49" width="725" height="123" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Admin" bpmnElement="Admin" isHorizontal="true">
+        <dc:Bounds x="44" y="172" width="725" height="180" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Sale" bpmnElement="Sale" isHorizontal="true">
+        <dc:Bounds x="44" y="352" width="725" height="155" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Operation" bpmnElement="Operation" isHorizontal="true">
+        <dc:Bounds x="44" y="507" width="725" height="554" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Guest" bpmnElement="Guest" isHorizontal="true">
+        <dc:Bounds x="823" y="352" width="165" height="277" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Start" bpmnElement="Start">
+        <dc:Bounds x="165" y="96" width="39" height="39" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Inspect" bpmnElement="Inspect">
+        <dc:Bounds x="260" y="85" width="270" height="62" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Ready" bpmnElement="Ready">
+        <dc:Bounds x="374" y="212" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Hold" bpmnElement="Hold">
+        <dc:Bounds x="101" y="203" width="222" height="62" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Open" bpmnElement="Open">
+        <dc:Bounds x="476" y="203" width="203" height="62" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_EndClosed" bpmnElement="EndClosed">
+        <dc:Bounds x="192" y="292" width="40" height="40" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Sell" bpmnElement="Sell">
+        <dc:Bounds x="440" y="401" width="275" height="68" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Check" bpmnElement="Check">
+        <dc:Bounds x="440" y="543" width="275" height="76" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Gate" bpmnElement="Gate">
+        <dc:Bounds x="555" y="674" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Refuse" bpmnElement="Refuse">
+        <dc:Bounds x="129" y="768" width="267" height="64" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Run" bpmnElement="Run">
+        <dc:Bounds x="444" y="768" width="267" height="64" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Log" bpmnElement="Log">
+        <dc:Bounds x="444" y="879" width="267" height="64" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_EndRefused" bpmnElement="EndRefused">
+        <dc:Bounds x="243" y="890" width="40" height="40" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_EndAdmitted" bpmnElement="EndAdmitted">
+        <dc:Bounds x="558" y="978" width="40" height="40" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_F1" bpmnElement="F1">
+        <di:waypoint x="204" y="115" />
+        <di:waypoint x="260" y="115" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F2" bpmnElement="F2">
+        <di:waypoint x="396" y="147" />
+        <di:waypoint x="396" y="212" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F3" bpmnElement="F3">
+        <di:waypoint x="374" y="234" />
+        <di:waypoint x="323" y="234" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F4" bpmnElement="F4">
+        <di:waypoint x="418" y="234" />
+        <di:waypoint x="476" y="234" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F5" bpmnElement="F5">
+        <di:waypoint x="212" y="265" />
+        <di:waypoint x="212" y="292" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F6" bpmnElement="F6">
+        <di:waypoint x="578" y="265" />
+        <di:waypoint x="578" y="401" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F7" bpmnElement="F7">
+        <di:waypoint x="578" y="469" />
+        <di:waypoint x="578" y="543" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F8" bpmnElement="F8">
+        <di:waypoint x="577" y="619" />
+        <di:waypoint x="577" y="674" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F9" bpmnElement="F9">
+        <di:waypoint x="555" y="696" />
+        <di:waypoint x="262" y="696" />
+        <di:waypoint x="262" y="768" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F10" bpmnElement="F10">
+        <di:waypoint x="577" y="718" />
+        <di:waypoint x="577" y="768" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F11" bpmnElement="F11">
+        <di:waypoint x="263" y="832" />
+        <di:waypoint x="263" y="890" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F12" bpmnElement="F12">
+        <di:waypoint x="578" y="832" />
+        <di:waypoint x="578" y="879" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F13" bpmnElement="F13">
+        <di:waypoint x="578" y="943" />
+        <di:waypoint x="578" y="978" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_M1" bpmnElement="M1">
+        <di:waypoint x="823" y="414" />
+        <di:waypoint x="715" y="414" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_M2" bpmnElement="M2">
+        <di:waypoint x="715" y="456" />
+        <di:waypoint x="823" y="456" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_M3" bpmnElement="M3">
+        <di:waypoint x="823" y="582" />
+        <di:waypoint x="715" y="582" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

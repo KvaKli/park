@@ -1,0 +1,45 @@
+Проверка регрессий на изолированной копии прототипа
+
+D1. Условие сравнения роста изменено с height < minimum на height <= minimum.
+Ожидаемая регрессия: участник ростом ровно 120 см получает отказ.
+Исправление: строгий оператор <, край включён.
+
+D2. Условие срока действия билета изменено с at >= ticket[1] на at > ticket[1].
+Ожидаемая регрессия: билет можно использовать в секунду его истечения.
+Исправление: проверка >=, верхняя граница исключена.
+
+D1 — проверка выявила ошибку:
+F
+======================================================================
+FAIL: test_exact_height_and_consumption (test_park.ParkTest.test_exact_height_and_consumption)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmpo9zkmto7/project/tests/test_park.py", line 30, in test_exact_height_and_consumption
+    self.assertEqual(self.admit("OK"), "ADMITTED")
+AssertionError: 'HEIGHT_TOO_LOW' != 'ADMITTED'
+- HEIGHT_TOO_LOW
++ ADMITTED
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.031s
+
+FAILED (failures=1)
+
+D2 — проверка выявила ошибку:
+F
+======================================================================
+FAIL: test_wrong_missing_refunded_and_expired_ticket (test_park.ParkTest.test_wrong_missing_refunded_and_expired_ticket) (code='EXPIRED')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp9zihzaqs/project/tests/test_park.py", line 49, in test_wrong_missing_refunded_and_expired_ticket
+    self.assertEqual(self.admit(code, request=code), "INVALID_TICKET")
+AssertionError: 'ADMITTED' != 'INVALID_TICKET'
+- ADMITTED
++ INVALID_TICKET
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.023s
+
+FAILED (failures=1)
