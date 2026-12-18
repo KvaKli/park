@@ -44,6 +44,27 @@ java -cp 'build/classes:build/lib/*' Park park.db summary 1 1749999999 175000000
 
 На базе из первого примера повтор request-1 возвращает ADMITTED, а сводка показывает один допуск и один отказ. Java поддерживает admit, status и summary. Инициализация учебных данных выполняется общей схемой командой Python init.
 
+### Windows (PowerShell)
+
+Команды запускайте из корня распакованного проекта. Нужны JDK 21 и Python 3.10+. Проверьте версии командами `java -version` и `javac -version`. Если `javac` не распознаётся, установите JDK 21. Для нового примера используйте отдельное имя базы:
+
+```powershell
+py python/park.py java-check.db init
+
+New-Item -ItemType Directory -Force build/classes | Out-Null
+New-Item -ItemType Directory -Force build/lib | Out-Null
+curl.exe -fL "https://repo.maven.apache.org/maven2/org/xerial/sqlite-jdbc/3.49.1.0/sqlite-jdbc-3.49.1.0.jar" -o "build/lib/sqlite-jdbc.jar"
+curl.exe -fL "https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/2.0.17/slf4j-api-2.0.17.jar" -o "build/lib/slf4j-api.jar"
+curl.exe -fL "https://repo.maven.apache.org/maven2/org/slf4j/slf4j-nop/2.0.17/slf4j-nop-2.0.17.jar" -o "build/lib/slf4j-nop.jar"
+
+javac --release 21 -encoding UTF-8 -d build/classes java/Park.java
+java -cp "build/classes;build/lib/*" Park java-check.db admit request-1 1 1 OK 120 1750000000
+java -cp "build/classes;build/lib/*" Park java-check.db admit request-2 1 1 LOW 119 1750000000
+java -cp "build/classes;build/lib/*" Park java-check.db summary 1 1749999999 1750000001
+```
+
+Ожидаемый результат: `ADMITTED`, затем `HEIGHT_TOO_LOW`, затем `ADMITTED=1 REFUSED=1`. При ошибке `No suitable driver found` проверьте, что три JAR-файла загрузились в `build/lib`. Для повторного прохождения примера используйте новое имя базы данных.
+
 ## Проверки
 
 ```bash
